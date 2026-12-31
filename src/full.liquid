@@ -1,0 +1,41 @@
+<div class="layout layout--col gap--small">
+  {% if meal_count > 0 %}
+  <div class="flex flex--row gap--small">
+    <span class="title title--large">{{ weekday }}</span>
+    <span class="label label--large">{{ day_month }}</span>
+    {% unless is_today %}
+    <span class="label label--outline label--small">next open day</span>
+    {% endunless %}
+  </div>
+  <div class="divider"></div>
+  <div class="columns" data-overflow="true" data-overflow-max-cols="2">
+    <div class="column">
+      {% for section in sections %}
+      <span class="label label--small group-header" data-group-header="true">{{ section.name }}</span>
+      {% for meal in section.meals %}
+      <div class="item">
+        <div class="meta"></div>
+        <div class="content">
+          <span class="title title--small" data-clamp="2">{{ meal.name }}</span>
+          <span class="label label--small">{{ meal.price }}{% if meal.vegan %} · vegan{% endif %}</span>
+        </div>
+      </div>
+      {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+  {% else %}
+  <div class="flex flex--col flex--center-y flex--center-x">
+    <span class="title">{{ heading | default: "no menu published" }}</span>
+    <span class="label">check back tomorrow</span>
+  </div>
+  {% endif %}
+</div>
+
+<div class="title_bar">
+  <svg class="image" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <path d="M5 3v5M8 3v5M11 3v5M5 8h6M8 8v13M17 3c-2 2-2.5 4.5-2.5 7 0 1.5.8 2.5 2 3V21"/>
+  </svg>
+  <span class="title">{{ mensa_name | default: trmnl.plugin_settings.instance_name }}</span>
+  <span class="instance">{% if price_group_label != "" %}{{ price_group_label }} price{% endif %}</span>
+</div>

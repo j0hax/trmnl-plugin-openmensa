@@ -1,0 +1,34 @@
+---
+strategy: polling
+no_screen_padding: 'no'
+dark_mode: 'no'
+static_data: ''
+polling_verb: get
+framework_version: 3.4.11
+serverless_language: node
+refresh_interval_floor: '1440'
+polling_url: https://openmensa.org/api/v2/canteens/{{mensa_id}}/days
+polling_headers: ''
+polling_body: ''
+id: 596218
+oauth_enabled: 'false'
+oauth_pkce_enabled: 'no'
+custom_fields:
+- keyname: mensa_id
+  field_type: number
+  name: Mensa ID
+  default: 9
+  description: Find this at https://openmensa.org/
+- keyname: price_group
+  field_type: select
+  name: Price Group
+  description: Which price to show per meal
+  options:
+  - Students: students
+  - Employees: employees
+  - Others: others
+  - Pupils: pupils
+  default: students
+name: OpenMensa
+description: ''
+refresh_interval: 1440
