@@ -50,7 +50,8 @@ meals, and returns a single state object consumed by all four templates.
   `flex flex--row flex--start gap--xsmall`.
 - `trmnlp build --png` defaults to 1-bit like the OG panel: fills with ~50%+ luminance
   (e.g. brand red `#f8654b`) map to white and vanish. Icons must be `currentColor` line
-  art or use fills dark enough for 1-bit; `--color-depth 4` shows how color screens render.
+  art or use fills dark enough for 1-bit — the title-bar badge uses `#007a9e`
+  (luminance ≈ 0.35) for this reason; `--color-depth 4` shows how color screens render.
 - `data-overflow-max-cols="N"` on `.columns`: framework JS auto-balances `.item` elements
   into up to N columns. Section headers must be `.label` with `data-group-header="true"`
   to stay attached to their meals.
