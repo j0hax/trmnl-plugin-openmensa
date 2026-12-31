@@ -1,0 +1,60 @@
+# AGENTS.md
+
+TRMNL ePaper plugin showing openmensa.org canteen menus. `src/` is the whole plugin;
+the repo is synced with TRMNL's plugin editor via GitHub Sync, so commits from
+`trmnl-sync[bot]` may appear.
+
+## Commands
+
+- `trmnlp serve` – local dev server.
+- `trmnlp build --png` – renders all four layouts to `_build/` (git-ignored). **The only
+  reliable verification** — layout happens in framework JS at render time, so review the
+  PNGs, not the HTML or Liquid alone. Needs network (hits the live OpenMensa API).
+- `trmnlp lint` – keep green. Known rules: plugin `description` ≤ 35 chars, links in
+  custom-field `description`s must be embedded `<a href>` (no bare URLs), plugin needs an
+  `author_bio` field with a contact method.
+- Commits: Conventional Commits, committed locally only — do **not** `git push`; the owner
+  pushes.
+- Never run `trmnlp push` or `trmnlp pull`; server sync belongs to the owner.
+
+## Local preview
+
+`.trmnlp.yml` `custom_fields` overrides defaults for local renders — e.g. `language: de`
+to preview German, or a bogus `mensa_id` (999999) to exercise the empty states. Revert to
+`custom_fields: {}` before committing.
+
+## Architecture
+
+TRMNL polls `polling_url` → the days JSON (bare array) lands in `input.data` →
+`src/transform.js` (`run(input)`, Node serverless, `fetch` available) concurrently fetches
+canteen info plus meals for up to 4 candidate days, picks the first day with published
+meals, and returns a single state object consumed by all four templates.
+
+- **All copy is localized in transform.js** (`I18N` en/de: weekday, date, prices, badges,
+  empty states, price-group labels). Templates render pre-localized strings — never
+  hardcode English text in `.liquid`.
+- Layout names are counterintuitive: `half_horizontal` renders as the wide short strip,
+  `half_vertical` as the tall narrow column — check `_build/*.png` for the shapes.
+- Custom fields (`src/settings.yml`): `mensa_id`, `language`, `price_group` → arrive in
+  `input.trmnl.plugin_settings.custom_fields_values`.
+
+## TRMNL framework gotchas (verified on 3.4.11)
+
+- `.layout` centers children on both axes; a row that should span the width needs
+  `self--stretch`.
+- `.flex` rows justify-content **center** by default. Left-aligned rows need `flex--start`
+  (or `flex--between`). `flex--center-y` also sets justify-content:center — safe only on
+  shrink-wrapped boxes.
+- `data-overflow-max-cols="N"` on `.columns`: framework JS auto-balances `.item` elements
+  into up to N columns. Section headers must be `.label` with `data-group-header="true"`
+  to stay attached to their meals.
+- `framework_version` and `id` in settings.yml are managed by TRMNL sync — don't hand-edit.
+
+## OpenMensa API notes
+
+- `/canteens/{id}/days` lists only upcoming days that have data; `closed: true` marks
+  holidays.
+- `/canteens/{id}/days/{date}/meals` returns 404 or empty until the canteen publishes
+  (often same-day) — hence the multi-candidate-day fetch.
+- Meal `notes` are German/Latin phrases: vegan `/vegan/i`, vegetarian
+  `/ohne fleisch|vegetar|vegetabil/i` (see transform).
