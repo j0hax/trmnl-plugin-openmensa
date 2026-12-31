@@ -6,7 +6,7 @@ static_data: ''
 polling_verb: get
 framework_version: 3.4.11
 serverless_language: node
-refresh_interval_floor: '1440'
+refresh_interval_floor: '360'
 polling_url: https://openmensa.org/api/v2/canteens/{{mensa_id}}/days
 polling_headers: ''
 polling_body: ''
@@ -18,7 +18,15 @@ custom_fields:
   field_type: number
   name: Mensa ID
   default: 9
-  description: Find this at https://openmensa.org/
+  description: Find your canteen at <a href="https://openmensa.org/" class="underline">openmensa.org</a>
+- keyname: language
+  field_type: select
+  name: Language
+  description: Language of the labels on screen
+  options:
+  - English: en
+  - Deutsch: de
+  default: en
 - keyname: price_group
   field_type: select
   name: Price Group
@@ -29,6 +37,13 @@ custom_fields:
   - Others: others
   - Pupils: pupils
   default: students
+- keyname: author_bio
+  field_type: author_bio
+  name: About This Plugin
+  description: Daily menus from openmensa.org for your TRMNL, built by Johannes Arnold.
+  github_url: https://github.com/j0hax/trmnl-plugin-openmensa
+  email_address: johannes@arnold.onl
+  category: life
 name: OpenMensa
-description: ''
-refresh_interval: 1440
+description: Daily menus from openmensa.org
+refresh_interval: 360
