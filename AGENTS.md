@@ -45,6 +45,9 @@ meals, and returns a single state object consumed by all four templates.
 - `.flex` rows justify-content **center** by default. Left-aligned rows need `flex--start`
   (or `flex--between`). `flex--center-y` also sets justify-content:center — safe only on
   shrink-wrapped boxes.
+- `.label` (and `.title`) are block-level — sibling labels stack onto separate lines.
+  To keep e.g. price and a dietary chip on one line, wrap them in
+  `flex flex--row flex--start gap--xsmall`.
 - `data-overflow-max-cols="N"` on `.columns`: framework JS auto-balances `.item` elements
   into up to N columns. Section headers must be `.label` with `data-group-header="true"`
   to stay attached to their meals.
