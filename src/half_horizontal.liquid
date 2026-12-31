@@ -4,7 +4,7 @@
     <span class="title title--large">{{ weekday }}</span>
     <span class="label">{{ day_month }}</span>
     {% unless is_today %}
-    <span class="label label--outline label--small">{{ next_open_short }}</span>
+    <span class="label label--small"><em>({{ next_open_short }})</em></span>
     {% endunless %}
   </div>
   <div class="columns grow" data-overflow="true" data-overflow-max-cols="3">
@@ -14,7 +14,11 @@
         <div class="meta"></div>
         <div class="content">
           <span class="title title--small" data-clamp="1">{{ meal.name }}</span>
-          <span class="label label--small">{{ meal.category }} · {{ meal.price }}{% if meal.vegan %} · vegan{% endif %}{% if meal.vegetarian %} · veg{% endif %}</span>
+          <div class="flex flex--row flex--start gap--xsmall">
+            <span class="label label--small">{{ meal.category }} · {{ meal.price }}</span>
+            {% if meal.vegan %}<span class="label label--outline label--small">vegan</span>{% endif %}
+            {% if meal.vegetarian %}<span class="label label--outline label--small">veg</span>{% endif %}
+          </div>
         </div>
       </div>
       {% endfor %}
