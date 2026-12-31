@@ -3,6 +3,9 @@
   <div class="flex flex--col flex--center-y">
     <span class="title title--large">{{ weekday }}</span>
     <span class="label">{{ day_month }}</span>
+    {% unless is_today %}
+    <span class="label label--outline label--small">{{ next_open_short }}</span>
+    {% endunless %}
   </div>
   <div class="columns grow" data-overflow="true" data-overflow-max-cols="3">
     <div class="column">
@@ -11,7 +14,7 @@
         <div class="meta"></div>
         <div class="content">
           <span class="title title--small" data-clamp="1">{{ meal.name }}</span>
-          <span class="label label--small">{{ meal.category }} · {{ meal.price }}</span>
+          <span class="label label--small">{{ meal.category }} · {{ meal.price }}{% if meal.vegan %} · vegan{% endif %}{% if meal.vegetarian %} · veg{% endif %}</span>
         </div>
       </div>
       {% endfor %}
@@ -20,6 +23,7 @@
   {% else %}
   <div class="flex flex--row flex--center-x flex--center-y grow">
     <span class="title">{{ heading | default: "no menu published" }}</span>
+    <span class="label">{{ subline }}</span>
   </div>
   {% endif %}
 </div>
@@ -29,5 +33,5 @@
     <path d="M5 3v5M8 3v5M11 3v5M5 8h6M8 8v13M17 3c-2 2-2.5 4.5-2.5 7 0 1.5.8 2.5 2 3V21"/>
   </svg>
   <span class="title">{{ mensa_name | default: trmnl.plugin_settings.instance_name }}</span>
-  <span class="instance">{% if price_group_label != "" %}{{ price_group_label }} price{% endif %}</span>
+  <span class="instance">{{ subtitle }}</span>
 </div>
