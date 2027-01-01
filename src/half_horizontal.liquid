@@ -7,17 +7,17 @@
     <span class="label label--small"><em>({{ next_open_short }})</em></span>
     {% endunless %}
   </div>
-  <div class="columns grow" data-overflow="true" data-overflow-max-cols="3">
+  <div class="columns grow" data-overflow="true" data-overflow-max-cols="2">
     <div class="column">
       {% for meal in meals %}
       <div class="item">
         <div class="meta"></div>
         <div class="content">
-          <span class="title title--small" data-clamp="1">{{ meal.name }}</span>
+          <span class="title title--small lg:title--base text--bold" data-clamp="1" data-clamp-lg="2">{{ meal.name }}</span>
           <div class="flex flex--row flex--start gap--xsmall">
-            <span class="label label--small">{{ meal.category }} · {{ meal.price }}</span>
-            {% if meal.vegan %}<span class="label label--outline label--small">vegan</span>{% endif %}
-            {% if meal.vegetarian %}<span class="label label--outline label--small">veg</span>{% endif %}
+            <span class="label label--small lg:label--base">{{ meal.category }} · {{ meal.price }}</span>
+            {% if meal.vegan %}<span class="label label--outline label--small lg:label--base">vegan</span>{% endif %}
+            {% if meal.vegetarian %}<span class="label label--outline label--small lg:label--base">veg</span>{% endif %}
           </div>
         </div>
       </div>

@@ -11,16 +11,16 @@
   <div class="columns" data-overflow="true" data-overflow-max-cols="2">
     <div class="column">
       {% for section in sections %}
-      <span class="label label--small group-header" data-group-header="true">{{ section.name }}</span>
+      <span class="label label--small lg:label--large group-header" data-group-header="true">{{ section.name }}</span>
       {% for meal in section.meals %}
       <div class="item">
         <div class="meta"></div>
         <div class="content">
-          <span class="title title--small" data-clamp="2">{{ meal.name }}</span>
+          <span class="title title--small lg:title--large text--bold" data-clamp="2" data-clamp-lg="3">{{ meal.name }}</span>
           <div class="flex flex--row flex--start gap--xsmall">
-            <span class="label label--small">{{ meal.price }}</span>
-            {% if meal.vegan %}<span class="label label--outline label--small">vegan</span>{% endif %}
-            {% if meal.vegetarian %}<span class="label label--outline label--small">veg</span>{% endif %}
+            <span class="label label--small lg:label--large">{{ meal.price }}</span>
+            {% if meal.vegan %}<span class="label label--outline label--small lg:label--large">vegan</span>{% endif %}
+            {% if meal.vegetarian %}<span class="label label--outline label--small lg:label--large">veg</span>{% endif %}
           </div>
         </div>
       </div>

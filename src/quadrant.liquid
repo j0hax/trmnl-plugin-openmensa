@@ -7,18 +7,18 @@
     {% endunless %}
   </div>
   <div class="divider"></div>
-  <table class="table table--xsmall" data-table-limit="true" data-table-overflow-counter="false">
+  <table class="table table--xsmall lg:table--small h--full" data-table-limit="true" data-table-overflow-counter="false">
     <tbody>
       {% for meal in meals %}
       <tr>
         <td class="w--full pr--2">
           <div class="flex flex--row flex--left flex--nowrap gap--xsmall">
-            <span class="label" data-clamp="1">{{ meal.name }}</span>
-            {% if meal.vegan %}<span class="label label--outline label--small shrink-0">vegan</span>{% endif %}
-            {% if meal.vegetarian %}<span class="label label--outline label--small shrink-0">veg</span>{% endif %}
+            <span class="label lg:label--large" data-clamp="1" data-clamp-lg="2">{{ meal.name }}</span>
+            {% if meal.vegan %}<span class="label label--outline label--small lg:label--base shrink-0">vegan</span>{% endif %}
+            {% if meal.vegetarian %}<span class="label label--outline label--small lg:label--base shrink-0">veg</span>{% endif %}
           </div>
         </td>
-        <td class="text--right w--14"><span class="value value--xxsmall value--tnums">{{ meal.price }}</span></td>
+        <td class="text--right w--14 lg:w--20"><span class="value value--xxsmall lg:value--xsmall value--tnums">{{ meal.price }}</span></td>
       </tr>
       {% endfor %}
     </tbody>
