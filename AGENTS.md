@@ -6,7 +6,12 @@ the repo is synced with TRMNL's plugin editor via GitHub Sync, so commits from
 
 ## Commands
 
-- `trmnlp serve` – local dev server.
+- `trmnlp serve` – local dev server on :4567. Each layout renders in an iframe
+  `/render/<layout>.html?screen_classes=…&width=W&height=H&model=…&orientation=…`. Open that
+  URL directly to preview other devices — e.g. TRMNL X landscape:
+  `screen_classes=screen screen--4bit screen--v2 screen--lg screen--landscape screen--1x&width=1040&height=780&model=v2&bit_depth=4&orientation=landscape`
+  (portrait: 780×1040, `screen--portrait`). The outer preview page's model dropdown offers
+  `v2 (TRMNL X)`; its `?model=` query param is ignored.
 - `trmnlp build --png` – renders all four layouts to `_build/` (git-ignored). **The only
   reliable verification** — layout happens in framework JS at render time, so review the
   PNGs, not the HTML or Liquid alone. Needs network (hits the live OpenMensa API).
@@ -43,8 +48,16 @@ meals, and returns a single state object consumed by all four templates.
 - `.layout` centers children on both axes; a row that should span the width needs
   `self--stretch`.
 - `.flex` rows justify-content **center** by default. Left-aligned rows need `flex--start`
-  (or `flex--between`). `flex--center-y` also sets justify-content:center — safe only on
-  shrink-wrapped boxes.
+  (or `flex--between`; `flex--left` also exists). `flex--center-y` also sets
+  justify-content:center — safe only on shrink-wrapped boxes. For a one-line row that must
+  never wrap (name + badges), use `flex--nowrap` and `shrink-0` on the badges.
+- Responsive sizes are **not viewport media queries**: `sm:`/`md:`/`lg:` and
+  `portrait:`/`landscape:` variants apply via root classes (`screen--lg`, `screen--portrait`, …)
+  that the framework sets per device model/orientation — so local renders exercise them.
+  `data-clamp` takes the same suffixes (`data-clamp-lg`, `data-clamp-lg-portrait`, …).
+- `w--full` on a table cell squeezes fixed-width sibling cells: values containing a space
+  (German price "2,00 €") then wrap at that space, doubling row height. Spaceless strings
+  ("€2.00") survive. Fix: non-breaking space in the formatter (de price uses `\u00A0`).
 - `.label` (and `.title`) are block-level — sibling labels stack onto separate lines.
   To keep e.g. price and a dietary chip on one line, wrap them in
   `flex flex--row flex--start gap--xsmall`.
@@ -56,6 +69,14 @@ meals, and returns a single state object consumed by all four templates.
   into up to N columns. Section headers must be `.label` with `data-group-header="true"`
   to stay attached to their meals.
 - `framework_version` and `id` in settings.yml are managed by TRMNL sync — don't hand-edit.
+
+## Recipe review
+
+- trmy's review feedback lives only in the TRMNL dashboard
+  (`https://trmnl.com/plugin_settings/596218/recipe_review`) — the REST API and MCP tools do
+  not expose it; read it in a signed-in browser. Address every item, then hit "ask again" there.
+- Its suggested classes/attrs are valid for framework 3.4 — verified against
+  `trmnl.com/framework/docs/3.4/element_sizes` and `/clamp`.
 
 ## OpenMensa API notes
 
