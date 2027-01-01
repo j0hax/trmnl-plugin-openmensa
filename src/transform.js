@@ -32,7 +32,7 @@ const I18N = {
     notConfigured: "Mensa-ID nicht konfiguriert",
     setupHint: "Mensa in den Plugin-Einstellungen wählen",
     dayMonth: (date) => date.slice(8, 10) + "." + date.slice(5, 7) + ".",
-    price: (v) => v.toFixed(2).replace(".", ",") + " €",
+    price: (v) => v.toFixed(2).replace(".", ",") + "\u00A0€",
   },
 };
 
