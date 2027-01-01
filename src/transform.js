@@ -155,12 +155,14 @@ async function run(input) {
 
   const meals = [];
   const sections = [];
+  let sawGroupPrice = false;
   for (const [cat, list] of groups) {
     const items = [];
     for (const m of list.slice(0, perCounter)) {
       if (meals.length >= MAX_MEALS) break;
       const notes = m.notes || [];
       const p = m.prices || {};
+      sawGroupPrice = sawGroupPrice || p[group] != null;
       const prices = {
         students: eur(p.students),
         employees: eur(p.employees),
@@ -182,6 +184,13 @@ async function run(input) {
     }
     if (items.length) sections.push({ name: cat, meals: items });
     if (meals.length >= MAX_MEALS) break;
+  }
+
+  // when the chosen group has no prices on this menu, every shown price fell
+  // back to the student price — label it as such so the title bar stays honest
+  if (group !== "students" && !sawGroupPrice) {
+    state.price_group_label = t.priceGroup.students;
+    state.subtitle = [state.mensa_city, state.price_group_label].filter(Boolean).join(" · ");
   }
 
   return Object.assign(state, {
