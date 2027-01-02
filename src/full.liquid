@@ -8,7 +8,7 @@
     {% endunless %}
   </div>
   <div class="divider"></div>
-  <div class="columns" data-overflow="true" data-overflow-max-cols="2">
+  <div class="columns" data-overflow="true" data-overflow-max-cols="2" data-overflow-counter="true">
     <div class="column">
       {% for section in sections %}
       <span class="label label--small lg:label--large group-header" data-group-header="true">{{ section.name }}</span>
@@ -47,3 +47,13 @@
   <span class="title">{{ mensa_name | default: trmnl.plugin_settings.instance_name }}</span>
   <span class="instance">{{ subtitle }}</span>
 </div>
+
+<script>
+  // the overflow engine's fallback label is English ("and N more");
+  // localized strings come from transform.js
+  window.I18n = Object.assign(window.I18n || {}, {
+    andXMore: function (n) {
+      return n === 1 ? "{{ and_more_one }}" : "{{ and_more_many }}".replace("{n}", n);
+    },
+  });
+</script>

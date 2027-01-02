@@ -7,7 +7,7 @@
     <span class="label label--small"><em>({{ next_open_short }})</em></span>
     {% endunless %}
   </div>
-  <div class="columns grow" data-overflow="true" data-overflow-max-cols="2">
+  <div class="columns grow" data-overflow="true" data-overflow-max-cols="2" data-overflow-counter="true">
     <div class="column">
       {% for meal in meals %}
       <div class="item">
@@ -43,3 +43,13 @@
   <span class="title">{{ mensa_name | default: trmnl.plugin_settings.instance_name }}</span>
   <span class="instance">{{ subtitle }}</span>
 </div>
+
+<script>
+  // the overflow engine's fallback label is English ("and N more");
+  // localized strings come from transform.js
+  window.I18n = Object.assign(window.I18n || {}, {
+    andXMore: function (n) {
+      return n === 1 ? "{{ and_more_one }}" : "{{ and_more_many }}".replace("{n}", n);
+    },
+  });
+</script>

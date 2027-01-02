@@ -12,7 +12,7 @@
       {% for meal in meals %}
       <tr>
         <td class="w--full pr--2">
-          <span class="title title--small lg:title--large lg:portrait:title--base text--bold" data-clamp="1" data-clamp-lg="2" data-clamp-lg-portrait="3">{{ meal.name }}</span>
+          <span class="title title--small lg:title--large lg:portrait:title--base text--bold" data-clamp="1" data-clamp-lg="{% if meals.size > 6 %}1{% else %}2{% endif %}" data-clamp-lg-portrait="3">{{ meal.name }}</span>
           <div class="flex flex--row flex--start gap--xsmall">
             <span class="label label--small lg:label--large">{{ meal.category }}</span>
             {% if meal.vegan %}<span class="label label--outline label--small lg:label--large">vegan</span>{% endif %}
